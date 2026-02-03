@@ -178,8 +178,8 @@ if datetime.datetime.now().hour >= 18: greeting = "Good Evening"
 
 st.sidebar.markdown(f"### 👋 {greeting}, Haitham")
 
-# Date & Time Display
-now = datetime.datetime.now()
+# Date & Time Display (UAE Time Zone Fix: UTC + 4)
+now = datetime.datetime.utcnow() + datetime.timedelta(hours=4)
 date_str = now.strftime('%A, %d %B %Y')
 time_str = now.strftime('%I:%M %p') # e.g., 05:30 PM
 
